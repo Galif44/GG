@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gold Tonch Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial; text-align: center; padding: 20px; }
+    input, button { padding: 10px; margin: 5px; width: 80%; }
+    button { background: gold; border: none; font-weight: bold; }
+    .result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+<h2>Gold Tonch Calculator</h2>
+
+<input type="number" id="weight" placeholder="Weight (grams)">
+<input type="number" id="tonch" placeholder="Tonch (e.g. 91.6)">
+<input type="number" id="rate" placeholder="Today Gold Rate (24k per gram)">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+<script>
+function calculate() {
+  let weight = document.getElementById("weight").value;
+  let tonch = document.getElementById("tonch").value;
+  let rate = document.getElementById("rate").value;
+
+  let pureGold = (weight * tonch) / 100;
+  let total = pureGold * rate;
+
+  document.getElementById("result").innerHTML =
+    "Pure Gold: " + pureGold.toFixed(2) + " g <br>Total Value: ₹ " + total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
